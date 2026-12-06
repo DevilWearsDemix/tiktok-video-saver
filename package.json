@@ -1,0 +1,14 @@
+{
+  "name": "tiktok-video-saver",
+  "version": "1.0.0",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-packager . VideoSaver --platform=win32 --arch=x64 --out=dist --overwrite --ignore=dist --ignore=downloads --ignore=^/data --no-asar"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "@electron/packager": "latest"
+  }
+}

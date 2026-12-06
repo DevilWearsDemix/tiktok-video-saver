@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <title>Скачать TikTok</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 28px 18px; color: #f5f5f5; background: radial-gradient(ellipse at 50% 35%, #202020 0, #111 46%, #090909 100%); }
+    main { width: min(100%, 520px); }
+    .brand { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 30px; color: #e9e9e9; font-size: 13px; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; }
+    .brand svg { width: 23px; height: 23px; }
+    .card { padding: clamp(24px, 6vw, 42px); border: 1px solid #303030; border-radius: 22px; background: #171717; box-shadow: 0 24px 80px #0008; }
+    h1 { margin: 0; text-align: center; font-size: clamp(26px, 6vw, 34px); letter-spacing: -.045em; }
+    .intro { max-width: 360px; margin: 12px auto 28px; color: #a4a4a4; text-align: center; line-height: 1.55; font-size: 14px; }
+    label { display: block; margin: 0 0 9px 2px; color: #c9c9c9; font-size: 13px; font-weight: 600; }
+    .input-wrap { position: relative; }
+    input { width: 100%; height: 54px; padding: 0 48px 0 15px; border: 1px solid #3a3a3a; border-radius: 12px; outline: none; background: #101010; color: white; font: inherit; font-size: 14px; transition: border-color .2s, box-shadow .2s; }
+    input::placeholder { color: #707070; }
+    input:focus { border-color: #9c7dff; box-shadow: 0 0 0 3px #8f6bff20; }
+    .paste { position: absolute; top: 50%; right: 8px; width: 36px; height: 36px; transform: translateY(-50%); display: grid; place-items: center; border: 0; border-radius: 9px; color: #aaa; background: transparent; cursor: pointer; }
+    .paste:hover { color: white; background: #292929; }
+    button.primary { width: 100%; min-height: 52px; margin-top: 13px; border: 0; border-radius: 12px; color: #0c0b10; background: linear-gradient(110deg, #a68aff, #d0a1ff); font: inherit; font-size: 15px; font-weight: 750; cursor: pointer; transition: transform .15s, filter .15s; }
+    button.primary:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.08); }
+    button:disabled { cursor: wait; opacity: .7; }
+    .status { display: none; margin-top: 17px; padding: 12px 14px; border: 1px solid #333; border-radius: 10px; color: #c6c6c6; background: #101010; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+    .status.show { display: block; }
+    .status.error { border-color: #623b42; color: #ffb8bf; }
+    .status.success { border-color: #375643; color: #b6edc5; }
+    .status a { color: #d0baff; }
+    .result { display: none; margin-top: 18px; }
+    .result.show { display: block; }
+    .result video { display: block; width: 100%; height: 280px; object-fit: contain; border-radius: 12px; background: #080808; }
+    .download-link { display: block; margin-top: 10px; color: #c9b5ff; text-align: center; font-size: 13px; }
+    .note { margin: 21px 5px 0; color: #777; text-align: center; font-size: 12px; line-height: 1.55; }
+    .note strong { color: #a4a4a4; font-weight: 600; }
+    footer { margin-top: 18px; color: #555; text-align: center; font-size: 11px; }
+    .spinner { display:inline-block; width:15px; height:15px; margin-right:8px; vertical-align:-3px; border:2px solid #09090955; border-top-color:#17121f; border-radius:50%; animation:spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand" aria-label="TikTok video saver">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 3v11.2a4.2 4.2 0 1 1-3.1-4.06" stroke="#eee" stroke-width="2.5" stroke-linecap="round"/><path d="M14 3c.4 2.4 1.8 4 4.4 4.5" stroke="#b69bff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <span>Video Saver</span>
+    </div>
+    <section class="card">
+      <h1>Скачать видео</h1>
+      <p class="intro">Вставь ссылку на публичный ролик TikTok — подготовим файл для сохранения.</p>
+      <form id="form">
+        <label for="url">Ссылка на TikTok</label>
+        <div class="input-wrap">
+          <textarea id="url" name="url" placeholder="ссылка1;&#10;ссылка2;" required style="width:100%;min-height:120px;padding:14px 48px 14px 15px;background:#101010;color:white;border:1px solid #3a3a3a;border-radius:12px;resize:vertical;font:inherit"></textarea>
+          <button class="paste" id="paste" type="button" aria-label="Вставить из буфера обмена" title="Вставить ссылку">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.7"/></svg>
+          </button>
+        </div>
+        <button class="primary" id="submit" type="submit">Скачать видео</button>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <div class="result" id="result">
+          <video id="player" controls autoplay muted playsinline preload="metadata"></video>
+          <a class="download-link" id="download-link" href="#" download>Если файл не скачался автоматически — нажми здесь</a>
+        </div>
+      </form>
+      <p class="note"><strong>Уважай автора.</strong> Сохраняй ролики только для личного использования и с разрешения автора. Приватные и удалённые видео недоступны.</p>
+    </section>
+    <footer>Работает с публичными ссылками TikTok</footer>
+  </main>
+  <script>
+    const form = document.querySelector('#form');
+    const input = document.querySelector('#url');
+    const button = document.querySelector('#submit');
+    const statusBox = document.querySelector('#status');
+    const pasteButton = document.querySelector('#paste');
+    const resultBox = document.querySelector('#result');
+    const player = document.querySelector('#player');
+    const downloadLink = document.querySelector('#download-link');
+    let activeRequest;
+    let objectUrl;
+    let batchRunning = false;
+    let serviceBlocked = false;
+    const batchStatus = document.createElement('div');
+    statusBox.before(batchStatus);
+    const queueLog = document.createElement('div');
+    form.append(queueLog);
+
+    function showStatus(message, type = '') {
+      statusBox.className = `status show ${type}`;
+      statusBox.textContent = message;
+    }
+    function isTikTokUrl(value) {
+      try {
+        const url = new URL(value);
+        return ['tiktok.com', 'www.tiktok.com', 'm.tiktok.com', 'vm.tiktok.com', 'vt.tiktok.com'].includes(url.hostname.toLowerCase());
+      } catch { return false; }
+    }
+    pasteButton.addEventListener('click', async () => {
+      try { input.value = await navigator.clipboard.readText(); input.focus(); }
+      catch { showStatus('Не удалось прочитать буфер. Вставь ссылку вручную.', 'error'); }
+    });
+    async function downloadOne(url) {
+      if (!isTikTokUrl(url)) { showStatus('Введи корректную ссылку на TikTok.', 'error'); input.focus(); return; }
+      activeRequest?.abort();
+      const request = new AbortController();
+      activeRequest = request;
+      button.innerHTML = '<span class="spinner" aria-hidden="true"></span>Ищем видео…';
+      statusBox.className = 'status';
+      resultBox.className = 'result';
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrl = null; }
+      downloadLink.style.display = 'none';
+      try {
+        const response = await fetch('https://www.tikwm.com/api/', {
+          signal: request.signal,
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: new URLSearchParams({ url, count: '12', cursor: '0', web: '1', hd: '1' })
+        });
+        if (!response.ok) {
+          serviceBlocked = [401, 403, 429].includes(response.status);
+          if (response.status === 403) throw new Error('TikWM запретил доступ (HTTP 403). Ссылка и формат списка здесь ни при чём. Скачивание через этот сервис сейчас недоступно.');
+          if (response.status === 429) throw new Error('TikWM ограничил количество запросов (HTTP 429). Повтори позже.');
+          throw new Error(`Ошибка сервиса TikWM: HTTP ${response.status}.`);
+        }
+        const result = await response.json();
+        const data = result?.data;
+        const videoUrl = data?.hdplay || data?.play;
+        if (result?.code !== 0 || !videoUrl) throw new Error(result?.msg || 'Видео не найдено. Проверь ссылку и попробуй снова.');
+        const downloadUrl = videoUrl.startsWith('http') ? videoUrl : `https://www.tikwm.com${videoUrl}`;
+        const fileName = `tiktok-${data.id || 'video'}.mp4`;
+        player.src = downloadUrl;
+        downloadLink.download = fileName;
+        resultBox.className = 'result show';
+        showStatus('Загружаем файл… Видео можно смотреть здесь. Звук включается в плеере.');
+        button.textContent = 'Скачать другое видео';
+        player.play().catch(() => {});
+        try {
+          const media = await fetch(downloadUrl, { signal: request.signal });
+          if (!media.ok) throw new Error('Download failed');
+          const blob = await media.blob();
+          if (request.signal.aborted) return;
+          if (!blob.size || /text|json|html/i.test(blob.type)) throw new Error('Invalid video');
+          objectUrl = URL.createObjectURL(blob);
+          downloadLink.href = objectUrl;
+          downloadLink.removeAttribute('target');
+          downloadLink.textContent = 'Скачать файл ещё раз';
+          downloadLink.style.display = 'block';
+          downloadLink.click();
+          showStatus('Файл передан браузеру для сохранения. Можно вставить следующую ссылку.', 'success');
+        } catch (error) {
+          if (request.signal.aborted) return;
+          downloadLink.href = downloadUrl;
+          downloadLink.target = '_blank';
+          downloadLink.rel = 'noopener noreferrer';
+          downloadLink.textContent = 'Открыть видео отдельно для сохранения';
+          downloadLink.style.display = 'block';
+          showStatus('Сервис не разрешил автоматическое скачивание. Видео доступно в плеере; для сохранения открой ссылку ниже.', 'error');
+        }
+      } catch (error) {
+        if (request.signal.aborted) return;
+        const message = error instanceof TypeError
+          ? 'Не удалось связаться с сервисом. Проверь подключение и повтори попытку.'
+          : error.message;
+        showStatus(message, 'error');
+      } finally {
+        if (activeRequest === request) button.textContent = 'Скачать видео';
+      }
+    }
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (batchRunning) return;
+      const urls = [...new Set(input.value.split(/[;\r\n]+/).map(value => value.trim().replace(/^"|"$/g, '')).filter(Boolean))];
+      if (!urls.length || urls.some(url => !isTikTokUrl(url) || !/^https?:/.test(url))) {
+        showStatus('Вставь ссылки TikTok через ; или перенос строки. Проверь, что все адреса корректны.', 'error');
+        return;
+      }
+      batchRunning = true;
+      serviceBlocked = false;
+      button.disabled = true;
+      queueLog.replaceChildren();
+      batchStatus.className = 'status show';
+      try {
+        for (const [index, url] of urls.entries()) {
+          batchStatus.textContent = `Видео ${index + 1} из ${urls.length}. Разреши несколько скачиваний, если браузер спросит.`;
+          await downloadOne(url);
+          const row = document.createElement('div');
+          row.className = statusBox.className;
+          row.textContent = `${index + 1}. ${statusBox.textContent}`;
+          queueLog.append(row);
+          if (serviceBlocked) {
+            batchStatus.textContent = `Очередь остановлена: сервис отклонил запрос. Осталось ссылок: ${urls.length - index - 1}.`;
+            break;
+          }
+          if (index < urls.length - 1) await new Promise(resolve => setTimeout(resolve, 1500));
+        }
+        if (!serviceBlocked) batchStatus.textContent = `Обработано ${urls.length} ссылок. Можно вставить следующий список.`;
+      } finally {
+        batchRunning = false;
+        button.disabled = false;
+        button.textContent = 'Скачать видео';
+      }
+    });
+  </script>
+</body>
+</html>
